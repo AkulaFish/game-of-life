@@ -3,6 +3,8 @@ use std::io::{stdout, Stdout, Write};
 use std::sync::mpsc::channel;
 use std::{thread, time};
 
+const FRAME_RATE: u64 = 100;
+
 #[derive(Clone)]
 struct Frame {
     points: Vec<Point>,
@@ -108,7 +110,7 @@ fn main() {
         stdout.flush().unwrap();
         game.update();
 
-        thread::sleep(time::Duration::from_millis(100));
+        thread::sleep(time::Duration::from_millis(1000 / FRAME_RATE));
         stdout
             .queue(terminal::Clear(terminal::ClearType::FromCursorDown))
             .unwrap();
